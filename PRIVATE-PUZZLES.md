@@ -13,3 +13,5 @@ Do not upload a solution image or a completed master JSON to GitHub before closi
 The release/resend/results trigger and existing Mailchimp campaign IDs remain unchanged. The private lookup also supplies exact answers for the prize-draw eligibility check. Pause/time calculations remain in the existing submission handler.
 
 Previously published answers can remain in Git history or caches. Removing them from the current site cannot make an already exposed crossword secret again.
+
+In Code.gs also rename only function fetchSolutionString(weekId) to function legacyPublicSolutionString_(weekId). SecureCrossword.gs supplies the private replacement for the existing submission helper.

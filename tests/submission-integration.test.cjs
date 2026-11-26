@@ -1,0 +1,10 @@
+const fs=require('node:fs'),vm=require('node:vm'),a=require('node:assert/strict');
+const now=Date.parse('2026-11-26T20:00:00Z'),key='A'.repeat(100),letters='A'+'B'.repeat(99),mail=[];
+const h=['attemptId','weekId','name','studentNumber','email','lab','startIso','finishIso','elapsedMs','isCorrect','percentCorrect','elapsedDisplay','userGridString','rows','cols','weekId','pausedMs','activeMs','activeDisplay'];
+const row=['secret','week','Test','123','test@example.org','Lab',new Date(now-10000).toISOString(),...Array(12).fill('')];
+const t={Attempts:[h,row],Weeks:[['weekId','releaseSendAt','submissionsCloseAt','status'],['week',new Date(now-20000),new Date(now+20000),'ACTIVE']],Puzzles:[['weekId','title','rows','cols','layoutJSON','solutionString'],['week','Test',1,100,JSON.stringify([key]),key]]};
+const ctx={console,Date:class extends Date{constructor(...x){super(...(x.length?x:[now]));}static now(){return now;}},SpreadsheetApp:{getActive:()=>({getSheetByName:n=>({getDataRange:()=>({getValues:()=>t[n]}),getRange:(r,c)=>({setValues:v=>v[0].forEach((x,i)=>t[n][r-1][c-1+i]=x)})})})},Utilities:{formatDate:d=>d.toISOString()},Logger:{log(){}},MailApp:{sendEmail:m=>mail.push(m)},LockService:{getScriptLock:()=>({waitLock(){},releaseLock(){}})},UrlFetchApp:{fetch(){throw Error('Public answer lookup forbidden');}}};
+vm.createContext(ctx);for(const f of ['appscript','SecureCrossword.gs'])vm.runInContext(fs.readFileSync(f,'utf8'),ctx);
+const result=ctx.secureFinishAttempt_({attemptId:'secret',userGridString:letters,percentCorrect:100,activeMs:1000});
+a.equal(result.percentCorrect,1);a.equal(row[10],1);a.equal(row[9],false);a(mail[0].htmlBody.includes('1%'));a.equal(ctx.fetchSolutionString('week'),key);a.equal(ctx.secureFinishAttempt_({attemptId:'secret',userGridString:key}).percentCorrect,1);a.equal(mail.length,1);
+console.log('PASS real submission helper: private lookup, 1% score, receipt, and idempotent retry.');

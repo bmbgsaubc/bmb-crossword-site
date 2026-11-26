@@ -201,3 +201,6 @@ function validatePrivateCrosswordSetup() {
   console.log('Validated private answer keys: ' + checked.join(', '));
   return checked;
 }
+
+// Compatibility with the existing submission receipt helper.
+function fetchSolutionString(weekId) { return scPrivatePuzzle_(weekId).solutionString; }

@@ -104,7 +104,7 @@ function renderGridHtml(user, sol, rows, cols) {
 }
 
 // If you don't pass solutionString from the client, fetch it from your public JSON
-function fetchSolutionString(weekId) {
+function legacyPublicSolutionString_(weekId) {
   // Update this URL to your public raw puzzles path
   const url = `https://raw.githubusercontent.com/bmbgsaubc/bmb-crossword-site/main/puzzles/${weekId}.json`;
   const res = UrlFetchApp.fetch(url, { muteHttpExceptions: true });
@@ -133,7 +133,7 @@ function finishAttempt_(p) {
   Logger.log("finishAttempt_ payload: " + JSON.stringify(p));
 
   var attemptId = String(p.attemptId||"").trim();
-  var percentCorrect = normalizePercentCorrect(p.percentCorrect);
+  var percentCorrect = Number(p.percentCorrect);
   var userGridString = (p.userGridString || "").toString().toUpperCase();
   var rows = Number(p.rows || 0);
   var cols = Number(p.cols || 0);
