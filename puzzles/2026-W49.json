@@ -1,24 +1,24 @@
 {
-  "weekId": "2",
-  "title": "2",
+  "weekId": "2026-W49",
+  "title": "Week 49 · 2026",
   "rows": 15,
   "cols": 15,
   "layout": [
-    "SCAMS#P#CRASHED",
-    "#AGATCT#A#OPERA",
-    "PROGRAM#BURRARD",
-    "C##NIP#N#STIR##",
-    "ACCEPT#OCEAN###",
-    "#HOT#INNER#GARP",
-    "LETSGO##R#U#LEO",
-    "ART#ANY#NCS#ILL",
-    "PRO#P#A##REPEAL",
-    "SYNC#DRAMA#INT#",
-    "###READY#CLOSET",
-    "##FEAT#E#KIN##B",
-    "PILATES#REPEATS",
-    "STATE#P#GRIEVE#",
-    "MAGENTA#B#DREAM"
+    ".....#.#.......",
+    "#......#.#.....",
+    ".......#.......",
+    ".##...#.#....##",
+    "......#.....###",
+    "#...#.....#....",
+    "......##.#.#...",
+    "...#...#...#...",
+    "...#.#.##......",
+    "....#.....#...#",
+    "###.....#......",
+    "##....#.#...##.",
+    ".......#.......",
+    ".....#.#......#",
+    ".......#.#....."
   ],
   "clues": {
     "across": {
@@ -100,5 +100,5 @@
       "63D": "Brew from Camellia sinensis"
     }
   },
-  "solution": "SCAMS#P#CRASHED#AGATCT#A#OPERAPROGRAM#BURRARDC##NIP#N#STIR##ACCEPT#OCEAN####HOT#INNER#GARPLETSGO##R#U#LEOART#ANY#NCS#ILLPRO#P#A##REPEALSYNC#DRAMA#INT####READY#CLOSET##FEAT#E#KIN##BPILATES#REPEATSSTATE#P#GRIEVE#MAGENTA#B#DREAM"
+  "schemaVersion": 2
 }

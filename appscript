@@ -1,8 +1,9 @@
+// Install SecureCrossword.gs alongside this legacy API and automation helpers.
 /** Minimal API: record start & finish to the Attempts sheet **/
 
 function sheet(name){ return SpreadsheetApp.getActive().getSheetByName(name); }
 
-function doPost(e) {
+function legacyDoPost_(e) {
   try {
     var action  = (e && e.parameter && e.parameter.action) || "";
     var payload = (e && e.parameter && e.parameter.payload) ? JSON.parse(e.parameter.payload) : {};

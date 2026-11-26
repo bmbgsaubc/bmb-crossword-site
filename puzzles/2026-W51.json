@@ -1,24 +1,24 @@
 {
-  "weekId": "7",
-  "title": "7",
+  "weekId": "2026-W51",
+  "title": "Week 51 · 2026",
   "rows": 15,
   "cols": 15,
   "layout": [
-    "LANES#I#CUDDLES",
-    "#TICTAC#U#REACH",
-    "METHANE#EXACTLY",
-    "A##EGO#N#BIAS##",
-    "TABLET#HBOND###",
-    "#LOO#HELIX#EASE",
-    "PLUNGE##B#P#SPA",
-    "HEN#ERA#SSC#COS",
-    "DLC#D#H##TALENT",
-    "SEED#FEMTO#ENG#",
-    "###ITEMS#PLATES",
-    "##CARL#L#PIT##I",
-    "ISOLATE#METHODS",
-    "RADII#P#ADHERE#",
-    "CHANNEL#P#ORBIT"
+    ".....#.#.......",
+    "#......#.#.....",
+    ".......#.......",
+    ".##...#.#....##",
+    "......#.....###",
+    "#...#.....#....",
+    "......##.#.#...",
+    "...#...#...#...",
+    "...#.#.##......",
+    "....#.....#...#",
+    "###.....#......",
+    "##....#.#...##.",
+    ".......#.......",
+    ".....#.#......#",
+    ".......#.#....."
   ],
   "clues": {
     "across": {
@@ -100,5 +100,5 @@
       "63D": "Diversity, equity and inclusion (abbr.)"
     }
   },
-  "solution": "LANES#I#CUDDLES#TICTAC#U#REACHMETHANE#EXACTLYA##EGO#N#BIAS##TABLET#HBOND####LOO#HELIX#EASEPLUNGE##B#P#SPAHEN#ERA#SSC#COSDLC#D#H##TALENTSEED#FEMTO#ENG####ITEMS#PLATES##CARL#L#PIT##IISOLATE#METHODSRADII#P#ADHERE#CHANNEL#P#ORBIT"
+  "schemaVersion": 2
 }

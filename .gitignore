@@ -1,0 +1,8 @@
+# Private masters and answer-key import rows belong outside this repository.
+*.sheet-row.tsv
+private/
+private-puzzles/
+*.private.json
+
+__pycache__/
+*.pyc

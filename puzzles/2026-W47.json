@@ -1,24 +1,24 @@
 {
-  "weekId": "7",
-  "title": "7",
+  "weekId": "2026-W47",
+  "title": "Week 47 · 2026",
   "rows": 15,
   "cols": 15,
   "layout": [
-    "SCATTER#BENCH#U",
-    "PATH#NULL#ALIAS",
-    "ANTIGEN#O#SINCE",
-    "#A#SEM##CHAPTER",
-    "SDS#NAME####E##",
-    "LAUDE##ALA##DSP",
-    "I#MATH#TENSE#K#",
-    "PROTIST#ONTARIO",
-    "#I#ACCOA#AERO#N",
-    "HOT##SPY##RNASE",
-    "##A####ESSO#MCS",
-    "COLLEGE##NIH#H#",
-    "IDEAL#T#ORDERED",
-    "RENTS#CERN#LAMP",
-    "S#TEETH#CABINET"
+    ".......#.....#.",
+    "....#....#.....",
+    ".......#.#.....",
+    "#.#...##.......",
+    "...#....####.##",
+    ".....##...##...",
+    ".#....#.....#.#",
+    ".......#.......",
+    "#.#.....#....#.",
+    "...##...##.....",
+    "##.####....#...",
+    ".......##...#.#",
+    ".....#.#.......",
+    ".....#....#....",
+    ".#.....#......."
   ],
   "clues": {
     "across": {
@@ -100,5 +100,5 @@
       "64D": "Vaccine for diphtheria, pertussis and tetanus (abbr.)"
     }
   },
-  "solution": "SCATTER#BENCH#UPATH#NULL#ALIASANTIGEN#O#SINCE#A#SEM##CHAPTERSDS#NAME####E##LAUDE##ALA##DSPI#MATH#TENSE#K#PROTIST#ONTARIO#I#ACCOA#AERO#NHOT##SPY##RNASE##A####ESSO#MCSCOLLEGE##NIH#H#IDEAL#T#ORDEREDRENTS#CERN#LAMPS#TEETH#CABINET"
+  "schemaVersion": 2
 }

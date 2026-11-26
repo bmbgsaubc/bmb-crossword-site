@@ -1,24 +1,24 @@
 {
-  "weekId": "5",
-  "title": "5",
+  "weekId": "2026-W52",
+  "title": "Week 52 · 2026",
   "rows": 15,
   "cols": 15,
   "layout": [
-    "ISOLATE#CORDS#G",
-    "RUNE#WRAP#PIECE",
-    "CLEANER#U#MELON",
-    "#F#FEE##SYSTEMS",
-    "BUS#UNIT####C##",
-    "FROST##PDF##TUG",
-    "F#UTRS#PILOT#K#",
-    "REPEATS#DEVICES",
-    "#T#PLANT#WELL#U",
-    "HAS##RPM##READS",
-    "##O####TYPE#MES",
-    "FEATHER##RAG#G#",
-    "ASKED#E#MIRRORS",
-    "STEAM#SOLO#AREA",
-    "T#DRIFT#BRIDGED"
+    ".......#.....#.",
+    "....#....#.....",
+    ".......#.#.....",
+    "#.#...##.......",
+    "...#....####.##",
+    ".....##...##...",
+    ".#....#.....#.#",
+    ".......#.......",
+    "#.#.....#....#.",
+    "...##...##.....",
+    "##.####....#...",
+    ".......##...#.#",
+    ".....#.#.......",
+    ".....#....#....",
+    ".#.....#......."
   ],
   "clues": {
     "across": {
@@ -100,5 +100,5 @@
       "64D": "Down in the dumps"
     }
   },
-  "solution": "ISOLATE#CORDS#GRUNE#WRAP#PIECECLEANER#U#MELON#F#FEE##SYSTEMSBUS#UNIT####C##FROST##PDF##TUGF#UTRS#PILOT#K#REPEATS#DEVICES#T#PLANT#WELL#UHAS##RPM##READS##O####TYPE#MESFEATHER##RAG#G#ASKED#E#MIRRORSSTEAM#SOLO#AREAT#DRIFT#BRIDGED"
+  "schemaVersion": 2
 }

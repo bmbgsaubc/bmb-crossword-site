@@ -1,24 +1,24 @@
 {
-  "weekId": "4",
-  "title": "4",
+  "weekId": "2026-W50",
+  "title": "Week 50 · 2026",
   "rows": 15,
   "cols": 15,
   "layout": [
-    "FLOAT#B#PHMETER",
-    "#INDICA#C#ELISA",
-    "ENTITLE#SOLICIT",
-    "D##PEA#A#ROSS##",
-    "MOTORS#CHINA###",
-    "#PIS#SETUP#SASK",
-    "SECEDE##T#B#DOI",
-    "ERK#ASH#SSC#HUN",
-    "TOE#Y#A##PAPERS",
-    "INTR#RNASE#ARC#",
-    "###ELIDE#CAREER",
-    "##IRIS#X#TMT##Y",
-    "MANAGER#URINATE",
-    "EPOCH#F#PANELS#",
-    "DESKTOP#S#ERECT"
+    ".....#.#.......",
+    "#......#.#.....",
+    ".......#.......",
+    ".##...#.#....##",
+    "......#.....###",
+    "#...#.....#....",
+    "......##.#.#...",
+    "...#...#...#...",
+    "...#.#.##......",
+    "....#.....#...#",
+    "###.....#......",
+    "##....#.#...##.",
+    ".......#.......",
+    ".....#.#......#",
+    ".......#.#....."
   ],
   "clues": {
     "across": {
@@ -100,5 +100,5 @@
       "63D": "Complex that inhibits Rheb to dampen mTORC1 (abbr.)"
     }
   },
-  "solution": "FLOAT#B#PHMETER#INDICA#C#ELISAENTITLE#SOLICITD##PEA#A#ROSS##MOTORS#CHINA####PIS#SETUP#SASKSECEDE##T#B#DOIERK#ASH#SSC#HUNTOE#Y#A##PAPERSINTR#RNASE#ARC####ELIDE#CAREER##IRIS#X#TMT##YMANAGER#URINATEEPOCH#F#PANELS#DESKTOP#S#ERECT"
+  "schemaVersion": 2
 }

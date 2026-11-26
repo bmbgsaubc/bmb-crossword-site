@@ -64,17 +64,19 @@ async function loadManifest(){
 // ===== Loading puzzle JSON =====
 function validatePuzzle(p){
   if (!p || !Array.isArray(p.layout) || !p.layout.length) throw new Error("Puzzle missing 'layout' rows.");
-  const rows = p.layout.length;
-  const cols = p.layout[0].length;
-  if (!rows || !cols) throw new Error("Layout has zero size.");
-  for (let i=0;i<rows;i++){
-    if (p.layout[i].length !== cols) throw new Error(`Row ${i+1} len ${p.layout[i].length} ≠ ${cols}`);
-    if (/[^A-Za-z#]/.test(p.layout[i])) throw new Error(`Row ${i+1} invalid chars (A–Z or '#').`);
+  const rows = p.layout.length, cols = p.layout[0].length;
+  if (!cols || !p.layout.every(row => typeof row === "string" && row.length === cols && /^[A-Za-z.#]+$/.test(row))) {
+    throw new Error("Invalid puzzle layout.");
   }
   p.rows = rows; p.cols = cols;
-  if (!p.solutionString) {
-    // Flatten layout into a single string so scoring works even if JSON omits solutionString.
+  // Competition data must never retain answers, including in older cached JSON.
+  // Legacy closed practice archives may still contain their released answer grid.
+  if (practiceMode && /^[A-Za-z#]+$/.test(p.layout.join(""))) {
     p.solutionString = p.layout.join("").toUpperCase();
+  } else {
+    delete p.solutionString;
+    delete p.solution;
+    p.layout = p.layout.map(row => row.replace(/[A-Za-z]/g, "."));
   }
   return p;
 }
@@ -1059,7 +1061,7 @@ function updateSubmitState(){
 
 // ===== Server calls (Google Apps Script) =====
 async function post(action, payload){
-  if (practiceMode) throw new Error("Practice puzzles stay on this device.");
+  if (practiceMode && action !== "getReleasedSolution") throw new Error("Practice puzzles stay on this device.");
   const body = new URLSearchParams();
   body.set("action", action);
   body.set("payload", JSON.stringify(payload));
@@ -1291,9 +1293,6 @@ async function submitFlow(){
   const localActiveDisplay = formatMs(localActiveMs);
   stopTimer();
   const userGridString = readGridString();
-  const percentCorrect = puzzle.solutionString
-    ? computePercent(userGridString, puzzle.solutionString) // if you included solution in JSON
-    : null;
   try{
     const fin = await post("finishAttempt", {
       attemptId,
@@ -1301,8 +1300,6 @@ async function submitFlow(){
       userGridString,
       rows: puzzle.rows,
       cols: puzzle.cols,
-      solutionString: puzzle.solutionString, // optional: if you prefer server fetch, drop this
-      percentCorrect,
       pausedTotalMs,
       pausedMs: localPausedMs,
       activeMs: localActiveMs,
@@ -1310,7 +1307,7 @@ async function submitFlow(){
     });
 
     hasSubmitted = true;
-    submittedScore = fin.percentCorrect ?? percentCorrect;
+    submittedScore = fin.percentCorrect ?? null;
     const elapsedMs = fin.elapsedMs == null ? NaN : Number(fin.elapsedMs);
     const officialElapsedMs = Number.isFinite(elapsedMs) && elapsedMs >= 0 ? elapsedMs : localActiveMs;
     clearTimeout(progressSaveTimer);
@@ -1423,6 +1420,14 @@ async function init() {
     try {
       if (!entry) throw new Error("Choose an available past puzzle.");
       puzzle = await loadPuzzleJson(id);
+      if (!puzzle.solutionString) {
+        const released = await post("getReleasedSolution", { weekId: id });
+        if (released.rows !== puzzle.rows || released.cols !== puzzle.cols ||
+            typeof released.solutionString !== "string" || released.solutionString.length !== puzzle.rows * puzzle.cols) {
+          throw new Error("Released practice answer key does not match the puzzle.");
+        }
+        puzzle.solutionString = released.solutionString;
+      }
       S("practice-home").hidden = false;
       if (manifest.default) {
         S("practice-home").href = `?puzzles=${encodeURIComponent(manifest.default)}`;
